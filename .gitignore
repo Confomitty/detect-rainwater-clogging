@@ -7,6 +7,3 @@ data/
 models/
 .vscode/
 .idea
-# Allow data collection scripts inside data/
-!data/data_collection_scripts/
-!data/data_collection_scripts/**

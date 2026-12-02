@@ -358,7 +358,14 @@ Therefore, **Recall for class `1` (waterlogged)** is particularly important when
 
 However, precision must also be considered to avoid excessive false alarms.
 
-No real-world accuracy or performance claims are made until the model is trained and evaluated on genuine labelled data.
+### Current heuristic-label evaluation
+
+The retained artifact is the tuned 20-feature Random Forest, saved as `models/random_forest_final.joblib`. It uses the estimator's default prediction rule; no threshold adjustment or retraining was performed for this evaluation.
+
+- **Validation (3,005 rows):** accuracy 0.9737, balanced accuracy 0.9572, precision 0.9428, recall 0.9291, F1 0.9359, ROC-AUC 0.9969, PR-AUC 0.9889; confusion matrix `[[2349, 35], [44, 577]]`.
+- **Held-out test (2,999 rows):** accuracy 0.9757, balanced accuracy 0.9613, precision 0.9563, recall 0.9351, F1 0.9456, ROC-AUC 0.9969, PR-AUC 0.9902; confusion matrix `[[2292, 29], [44, 634]]`.
+
+These are **not real-world waterlogging accuracy metrics**. The labels are derived from a weighted heuristic risk score and have not been independently verified against observed waterlogging. The split holds out rainfall events but reuses road segments across train, validation, and test, so it does not measure performance on unseen roads. Live event rainfall is cumulative to the latest hour while training uses completed-event totals; the live predictions are therefore not fully comparable to the evaluated inputs.
 
 ---
 

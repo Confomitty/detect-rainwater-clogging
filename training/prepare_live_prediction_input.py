@@ -107,6 +107,9 @@ with open(
         rows.append([value.strip() for value in row])
 
 roads_df = pd.DataFrame(rows, columns=header)
+roads_df["study_area"] = (
+    roads_df["study_area"].astype("string").str.strip().str.lower()
+)
 
 print(f"Repaired and loaded {len(roads_df)} records.")
 
@@ -122,6 +125,9 @@ print(f"Unique roads loaded: {len(roads)}")
 # ==================================================
 
 live_df = pd.read_csv(LIVE_FILE)
+live_df["study_area"] = (
+    live_df["study_area"].astype("string").str.strip().str.lower()
+)
 
 live_df["timestamp"] = pd.to_datetime(
     live_df["timestamp"]
